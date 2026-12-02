@@ -54,3 +54,6 @@ temp/
 # 🗃️ misc
 *.local
 .pub
+
+# Next.JS 추가
+**/.next/
