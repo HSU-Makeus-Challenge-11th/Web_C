@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { checkEmailDuplicate } from "@/api/members/check-email-duplicate";
 import { checkNicknameDuplicate } from "@/api/members/check-nickname-duplicate";
 // import { signup } from "@/api/members/signup";  훅을 사용하도록 수정
@@ -261,7 +262,9 @@ const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
 
         <p className="mt-4 text-center text-[11px] text-[#6B7280]">
           이미 계정이 있나요?{" "}
-          <span className="font-bold text-[#4A65E5]">로그인</span>
+          <Link to="/login" className="font-bold text-[#4A65E5]">
+            로그인
+          </Link>
         </p>
       </form>
     </div>

@@ -14,5 +14,4 @@ export const env = {
   tmdbApiBaseUrl,
   tmdbAccessToken,
   backendApiBaseUrl,
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || '',
 };

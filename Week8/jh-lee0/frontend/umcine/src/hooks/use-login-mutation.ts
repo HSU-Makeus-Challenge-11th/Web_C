@@ -11,9 +11,12 @@ export function useLoginMutation() {
   return useMutation({
     mutationFn: login, // 보낼 요청: POST /auth/login (2.2-③에서 만든 함수)
     onSuccess: (response) => {
-      setAccessToken(response.result.accessToken); // ① 서버가 준 토큰을 보관함에 저장
+      // ① 이전 회원의 캐시를 제거 (내 정보, 즐겨찾기, 평점) → 다른 회원이 로그인해도 이전 데이터가 보이지 않음
+      queryClient.removeQueries({ queryKey: ["members"] });
+      queryClient.removeQueries({ queryKey: ["favorites"] });
+      queryClient.removeQueries({ queryKey: ["ratings"] });
+      setAccessToken(response.result.accessToken); // ② 서버가 준 토큰을 보관함에 저장 → 헤더가 내 정보를 새로 조회
       alert("로그인에 성공했어요.");
-      queryClient.invalidateQueries({ queryKey: ["members", "me"] }); // ② 내 정보 캐시 "낡음" 표시 → 헤더가 다시 조회
       navigate({ to: "/" });                                          // ③ 홈으로 이동
     },
     onError: () => {
