@@ -78,12 +78,12 @@ export function Header() {
           >
             <img src="/icons/search.svg" alt="" className="size-5" />
           </Link>
-          <button
-            type="button"
+          <Link
+            to="/login"
             className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800"
           >
             로그인
-          </button>
+          </Link>
         </div>
       </div>
     </header>
