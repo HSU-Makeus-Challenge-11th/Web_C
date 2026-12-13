@@ -14,6 +14,7 @@ export function SearchPage() {
   const searchQuery = useQuery(movieSearchQueryOptions(normalizedQuery));
 
   const searchResults = searchQuery.data?.results ?? [];
+  const totalResults = searchQuery.data?.total_results ?? 0; // 전체 검색 결과 수
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -81,7 +82,7 @@ export function SearchPage() {
           ) : (
             <>
               <p className="mt-2 text-sm text-gray-500">
-                영화 {searchResults.length}편
+                영화 {totalResults}편
               </p>
               <ul className="mt-6 space-y-5">
                 {searchResults.map((movie) => (
