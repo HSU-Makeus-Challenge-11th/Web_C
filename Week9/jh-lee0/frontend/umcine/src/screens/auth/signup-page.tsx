@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { checkEmailDuplicate } from "@/api/members/check-email-duplicate";
 import { checkNicknameDuplicate } from "@/api/members/check-nickname-duplicate";
@@ -263,7 +264,9 @@ const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
 
         <p className="mt-4 text-center text-[11px] text-[#6B7280]">
           이미 계정이 있나요?{" "}
-          <span className="font-bold text-[#4A65E5]">로그인</span>
+          <Link href="/login" className="font-bold text-[#4A65E5]">
+            로그인
+          </Link>
         </p>
       </form>
     </div>

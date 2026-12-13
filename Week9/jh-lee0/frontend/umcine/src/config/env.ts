@@ -14,5 +14,4 @@ export const env = {
   tmdbApiBaseUrl,
   tmdbAccessToken,
   backendApiBaseUrl,
-  apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || '',
 };

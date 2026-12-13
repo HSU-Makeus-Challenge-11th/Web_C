@@ -39,7 +39,11 @@ export function MovieListPage() {
       ) : (
         <>
           <MovieGrid movies={movies} />
-          <Pagination currentPage={page} onPageChange={handlePageChange} />
+          <Pagination
+            currentPage={page}
+            totalPages={moviesQuery.data.total_pages}
+            onPageChange={handlePageChange}
+          />
         </>
       )}
     </main>
